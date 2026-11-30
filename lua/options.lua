@@ -32,7 +32,7 @@ vim.o.softtabstop = 2
 vim.o.shiftwidth = 2
 
 vim.o.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+vim.opt.listchars = { tab = "  ", trail = "·", nbsp = "␣" }
 
 vim.o.inccommand = "split"
 
