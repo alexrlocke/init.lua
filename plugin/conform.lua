@@ -15,6 +15,8 @@ require("conform").setup({
 	end,
 	formatters_by_ft = {
 		lua = { "stylua" },
+		-- goimports adds/removes imports, then gofumpt applies stricter gofmt rules.
+		go = { "goimports", "gofumpt" },
 		-- python = { "isort", "black" },
 		-- javascript = { "prettierd", "prettier", stop_after_first = true },
 	},

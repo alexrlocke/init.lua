@@ -154,7 +154,7 @@ local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 -- Every server here runs whatever binary is on PATH. Nothing is installed from
 -- inside Neovim:
---   * lua_ls (and the stylua formatter) come from Nix, via extraPackages in
+--   * lua_ls, gopls (and the stylua/goimports formatters) come from Nix, via extraPackages in
 --     nix-config's home/neovim.nix, so they're on Neovim's PATH everywhere.
 --   * ruby_lsp, rubocop and zls come from the project's Nix dev shell (loaded
 --     by direnv), so Neovim must be started inside the project. Their versions
@@ -168,6 +168,22 @@ local servers = {
 		cmd = { "bundle", "exec", "rubocop", "--lsp" },
 	},
 	zls = {},
+	gopls = {
+		settings = {
+			gopls = {
+				gofumpt = true,
+				staticcheck = true,
+				usePlaceholders = true,
+				completeUnimported = true,
+				analyses = { unusedparams = true, shadow = true },
+				hints = {
+					parameterNames = true,
+					assignVariableTypes = true,
+					compositeLiteralFields = true,
+				},
+			},
+		},
+	},
 	lua_ls = {
 		-- cmd = { ... },
 		-- filetypes = { ... },
